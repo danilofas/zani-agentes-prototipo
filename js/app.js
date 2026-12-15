@@ -390,7 +390,7 @@ function toast(msg) {
 document.getElementById('form-login').addEventListener('submit', function (ev) {
   ev.preventDefault();
   ir('painel');
-  toast('Bem-vinda de volta, Dra. Gabriela (simulação)');
+  toast('Sessão iniciada como Gabriela Zani (simulação)');
 });
 
 /* ===================== caixa de entrada ===================== */
@@ -437,7 +437,7 @@ function renderListaEmails() {
     lista.appendChild(item);
   }
   if (!visiveis) {
-    lista.innerHTML = '<div class="detalhe-vazio"><div class="ico">✉</div>Nenhum e-mail neste filtro.</div>';
+    lista.innerHTML = '<div class="detalhe-vazio"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>Nenhum e-mail neste filtro.</div>';
   }
 }
 
@@ -457,7 +457,7 @@ function selecionarEmail(id) {
   if (e.leitura) {
     html +=
       '<div class="leitura-agente">' +
-        '<span class="rotulo-secao" style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);display:block;margin-bottom:8px">Leitura do agente</span>' +
+        '<span class="rotulo-secao" style="margin-bottom:8px">Leitura do agente</span>' +
         '<p>' + esc(e.leitura) + '</p>' +
         (e.fundamentos && e.fundamentos.length ?
           '<ul class="fundamentos">' + e.fundamentos.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : '') +
@@ -466,7 +466,7 @@ function selecionarEmail(id) {
   if (e.resposta) {
     html +=
       '<div class="resposta-sugerida">' +
-        '<span class="rotulo-secao" style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);display:block;margin-bottom:8px">Resposta sugerida (redigida pela ' + AGENTES[e.redator].nome + ', aguardando revisão)</span>' +
+        '<span class="rotulo-secao" style="margin-bottom:8px">Resposta sugerida — redigida pela ' + AGENTES[e.redator].nome + ', aguardando revisão</span>' +
         '<textarea id="texto-resposta">' + esc(e.resposta) + '</textarea>' +
       '</div>' +
       '<div class="acoes-email">' +
@@ -514,7 +514,7 @@ function renderCaixa() {
   renderListaEmails();
   if (emailSelecionado) selecionarEmail(emailSelecionado);
   else document.getElementById('detalhe-email').innerHTML =
-    '<div class="detalhe-vazio"><div class="ico">✉</div>Selecione um e-mail para ver a leitura do agente e a resposta sugerida.</div>';
+  '<div class="detalhe-vazio"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>Selecione um e-mail para ver a leitura do agente e a resposta sugerida.</div>';
 }
 
 document.getElementById('busca-emails').addEventListener('input', renderListaEmails);
@@ -598,7 +598,7 @@ function conteudoAba(aba, a) {
           '<div class="bolha agente-b"><span class="quem">' + a.nome + ' · ' + a.papel + '</span>' + esc(a.conversa) + '</div>' +
         '</div>' +
         '<div class="barra-enviar">' +
-          '<input id="entrada-conversa" type="text" placeholder="Escreva uma mensagem para o ' + a.nome + ' (protótipo)…">' +
+          '<input id="entrada-conversa" type="text" placeholder="Mensagem para o ' + a.nome + '">' +
           '<button class="btn btn-escuro" id="btn-conversa">Enviar</button>' +
         '</div></div>';
     case 'quem':
@@ -650,7 +650,7 @@ function ligarConversa() {
     setTimeout(() => {
       const resp = document.createElement('div');
       resp.className = 'bolha agente-b';
-      resp.innerHTML = '<span class="quem">' + a.nome + '</span>Registrado! No protótipo eu respondo com um aviso demonstrativo — no produto, eu executaria e informaria aqui o resultado.';
+      resp.innerHTML = '<span class="quem">' + a.nome + '</span>Anotado. No protótipo eu respondo com um aviso demonstrativo — no produto, eu executaria e informaria aqui o resultado.';
       fio.appendChild(resp);
       fio.scrollTop = fio.scrollHeight;
     }, 700);

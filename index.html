@@ -8,7 +8,7 @@
   <link rel="icon" href="https://www.zaniadvogados.com/img/logo-branco.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -62,16 +62,16 @@
       <p class="lema">Agentes-secretários do escritório</p>
       <nav class="navegacao" aria-label="Navegação principal">
         <button data-go="painel" title="Visão geral">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
           <span class="rotulo-nav">Visão geral</span>
         </button>
         <button data-go="caixa" title="Caixa de entrada">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
           <span class="rotulo-nav">Caixa de entrada</span>
           <span class="badge" id="badge-caixa">1</span>
         </button>
         <button data-go="agentes" title="Agentes">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 17h6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 17h6"/></svg>
           <span class="rotulo-nav">Agentes</span>
         </button>
       </nav>
@@ -84,7 +84,7 @@
           </div>
         </div>
         <button class="sair" data-go="login">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
           <span class="rotulo-s">Sair</span>
         </button>
       </div>
@@ -191,8 +191,8 @@
         <div class="caixa-grade">
           <div>
             <div class="busca" style="margin-bottom:12px">
-              <span class="lupa">⌕</span>
-              <input id="busca-emails" type="search" placeholder="Buscar por remetente, assunto ou conteúdo…" aria-label="Buscar e-mails">
+              <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+              <input id="busca-emails" type="search" placeholder="Buscar e-mails" aria-label="Buscar e-mails">
             </div>
             <div class="cartao lista-emails" id="lista-emails"></div>
           </div>
@@ -207,7 +207,7 @@
       <!-- ---------- AGENTES ---------- -->
       <section id="tela-agentes" class="tela" aria-label="Agentes">
         <div class="intro-agentes">
-          <span class="ico">⚖</span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-3 7-3 2 0 5 3 7 3h2"/></svg></span>
           <p>Cada agente é um <b>secretário digital</b> do escritório, com um ofício próprio: receber e filtrar, analisar com fundamento, redigir no tom da casa e supervisionar o que sai. O que exige julgamento jurídico humano volta sempre para o advogado — marcado como <b>“Precisa de você”</b>.</p>
         </div>
         <div class="grade-agentes" id="grade-agentes"></div>
