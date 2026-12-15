@@ -135,7 +135,7 @@ textarea:focus-visible {
 /* =====================================================
    LOGIN
    ===================================================== */
-.login {
+.tela.ativa.login {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
