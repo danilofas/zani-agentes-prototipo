@@ -240,6 +240,13 @@ textarea:focus-visible {
   background: var(--branco);
 }
 
+.login-form > * {
+  max-width: 460px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .login-form .marca-mini {
   font-size: 12px;
   font-weight: 600;
@@ -423,7 +430,7 @@ textarea:focus-visible {
 }
 .sidebar .sair:hover { color: var(--branco); background: rgba(255,255,255,0.06); }
 
-.conteudo { padding: 32px 40px 64px; max-width: 1220px; width: 100%; }
+.conteudo { padding: 32px clamp(40px, 3.5vw, 72px) 64px; }
 
 .topo {
   display: flex;
@@ -1038,6 +1045,22 @@ textarea:focus-visible {
 }
 
 /* ---------- responsivo ---------- */
+/* telas grandes: o app aproveita a tela toda, com folga proporcional */
+@media (min-width: 1440px) {
+  .app { grid-template-columns: 268px 1fr; }
+  .kpis, .grade-painel, .grade-duas, .caixa-grade, .grade-metade, .grade-agentes { gap: 20px; }
+  .conteudo { padding-top: 36px; padding-bottom: 72px; }
+  .corpo-grafico { height: 288px; }
+  .login-visual h2 { font-size: 40px; max-width: 560px; }
+  .login-visual .frase, .login-pontos { max-width: 560px; }
+  .login-pontos { gap: 10px; margin-top: 26px; }
+}
+@media (min-width: 1920px) {
+  .kpis, .grade-painel, .grade-duas, .caixa-grade, .grade-metade, .grade-agentes { gap: 24px; }
+  .kpis { grid-template-columns: repeat(4, 1fr); }
+  .kpi { padding: 20px 24px; }
+  .kpi .valor { font-size: 34px; }
+}
 @media (max-width: 1080px) {
   .kpis { grid-template-columns: repeat(2, 1fr); }
   .grade-painel { grid-template-columns: 1fr; }
@@ -1056,4 +1079,15 @@ textarea:focus-visible {
   .login-visual { display: none; }
   .conteudo { padding: 22px 18px 60px; }
   .busca input { width: 150px; }
+}
+/* celular: coluna única e cabeçalho empilhado */
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: 1fr; }
+  .topo { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .conteudo { padding: 18px 14px 48px; }
+  .kpi { padding: 14px 16px; }
+  .cartao-cabecalho { flex-wrap: wrap; gap: 6px 8px; }
+  .linha-ag .carga { width: 70px; }
+  .bolha { max-width: 92%; }
+  .email-cab, .corpo-email, .leitura-agente, .resposta-sugerida, .acoes-email { padding-left: 16px; padding-right: 16px; }
 }
