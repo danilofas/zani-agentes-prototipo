@@ -107,36 +107,60 @@
           <div class="kpi">
             <div class="rotulo">E-mails jurídicos hoje</div>
             <div class="valor">8</div>
-            <div class="nota">6 de condomínios · 2 gerais</div>
+            <div class="nota">+2 vs ontem · 6 de condomínios</div>
           </div>
           <div class="kpi">
             <div class="rotulo">Tratados pelos agentes</div>
             <div class="valor">7</div>
-            <div class="nota">1 aguardando triagem</div>
+            <div class="nota">+3 vs ontem · 1 aguardando triagem</div>
           </div>
           <div class="kpi">
             <div class="rotulo">Respostas enviadas</div>
             <div class="valor">2</div>
-            <div class="nota">aprovadas pelo Otto</div>
+            <div class="nota">+1 vs ontem · aprovadas pelo Otto</div>
           </div>
           <div class="kpi atencao">
             <div class="rotulo">Precisa de você</div>
             <div class="valor">1</div>
-            <div class="nota">infiltração no Ed. Andes</div>
+            <div class="nota">sem mudança · infiltração no Ed. Andes</div>
           </div>
         </div>
 
-        <div class="cartao fluxo">
-          <div class="cartao-cabecalho">
-            <h3>Fluxo da caixa hoje</h3>
-            <button class="acao" data-go="caixa">Abrir caixa de entrada</button>
+        <div class="grade-painel">
+          <div class="cartao">
+            <div class="cartao-cabecalho">
+              <div>
+                <h3>E-mails na esteira</h3>
+                <span class="sub-grafico">recebidos e tratados nos últimos 7 dias</span>
+              </div>
+              <button class="acao" data-go="caixa">Abrir caixa de entrada</button>
+            </div>
+            <div class="corpo-grafico">
+              <canvas id="grafico-semana" role="img" aria-label="Gráfico de linha: e-mails recebidos e tratados pelos agentes nos últimos 7 dias"></canvas>
+            </div>
           </div>
-          <div class="etapas-fluxo">
-            <div class="etapa-fluxo"><div class="bola">8</div><div class="num-etapa">Recebidos</div><div class="qtd-etapa">na caixa do escritório</div></div>
-            <div class="etapa-fluxo"><div class="bola">7</div><div class="num-etapa">Triados</div><div class="qtd-etapa">pela Tati</div></div>
-            <div class="etapa-fluxo"><div class="bola">1</div><div class="num-etapa">Em análise</div><div class="qtd-etapa">com o Vicente</div></div>
-            <div class="etapa-fluxo f-destaque"><div class="bola">2</div><div class="num-etapa">Resposta pronta</div><div class="qtd-etapa">na revisão do Otto</div></div>
-            <div class="etapa-fluxo f-ok"><div class="bola">2</div><div class="num-etapa">Enviados</div><div class="qtd-etapa">com fundamento citado</div></div>
+
+          <div class="cartao">
+            <div class="cartao-cabecalho">
+              <div>
+                <h3>Pauta mais recebida</h3>
+                <span class="sub-grafico">e-mails triados pela Tati em 30 dias</span>
+              </div>
+            </div>
+            <div class="cartao-corpo" id="pauta-lista" style="padding-top:10px;padding-bottom:14px"></div>
+          </div>
+        </div>
+
+        <div class="cartao esteira">
+          <div class="cartao-cabecalho">
+            <div>
+              <h3>Esteira de hoje</h3>
+              <span class="sub-grafico">os 8 e-mails da caixa, ponto a ponto da esteira</span>
+            </div>
+          </div>
+          <div class="cartao-corpo">
+            <div class="esteira-barra" id="esteira-barra" role="img" aria-label="Barra da esteira: 1 e-mail novo, 1 triado, 1 em análise, 2 com resposta pronta, 2 enviados e 1 marcado como precisa de você"></div>
+            <div class="esteira-legenda" id="esteira-legenda"></div>
           </div>
         </div>
 
@@ -233,6 +257,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

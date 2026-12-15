@@ -339,6 +339,148 @@ const TITULOS = {
   agente: ['Agente', 'Perfil, rotina e aprendizados deste agente.']
 };
 
+/* ===================== gráficos da visão geral ===================== */
+const SEMANA = {
+  rotulos: ['ter 9', 'qua 10', 'qui 11', 'sex 12', 'sáb 13', 'dom 14', 'seg 15'],
+  recebidos: [6, 7, 5, 9, 4, 3, 8],
+  tratados: [6, 7, 5, 8, 4, 3, 7]
+};
+
+const PAUTA = [
+  { nome: 'Cobranças e taxas', n: 248 },
+  { nome: 'Obras e vistorias', n: 126 },
+  { nome: 'Regulamento interno', n: 102 },
+  { nome: 'Fornecedores e contratos', n: 84 },
+  { nome: 'Assembleias e atas', n: 52 }
+];
+
+const ESTEIRA = [
+  { status: 'novo', rotulo: 'Novo', cor: '#a39d92', chip: 'chip-neutro' },
+  { status: 'triado', rotulo: 'Triado', cor: '#22577e', chip: 'chip-info' },
+  { status: 'analise', rotulo: 'Em análise', cor: '#8a5a00', chip: 'chip-alerta' },
+  { status: 'resposta-pronta', rotulo: 'Resposta pronta', cor: '#fd7e14', chip: 'chip-destaque' },
+  { status: 'enviado', rotulo: 'Enviado', cor: '#1d6b46', chip: 'chip-ok' },
+  { status: 'precisa-voce', rotulo: 'Precisa de você', cor: '#9c2f26', chip: 'chip-erro' }
+];
+
+let graficosIniciados = false;
+
+function initGraficosPainel() {
+  if (graficosIniciados) { renderEsteira(); return; }
+  graficosIniciados = true;
+  if (typeof Chart === 'undefined') { renderPauta(); renderEsteira(); return; }
+  const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const fonteG = { family: 'Inter', size: 11.5 };
+  const ctx = document.getElementById('grafico-semana');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: SEMANA.rotulos,
+      datasets: [
+        {
+          label: 'Recebidos',
+          data: SEMANA.recebidos,
+          borderColor: '#2b353c',
+          pointBackgroundColor: '#2b353c',
+          borderWidth: 1.5,
+          pointRadius: 2.5,
+          pointHoverRadius: 4,
+          tension: 0.3,
+          fill: false
+        },
+        {
+          label: 'Tratados',
+          data: SEMANA.tratados,
+          borderColor: '#fd7e14',
+          pointBackgroundColor: '#fd7e14',
+          borderWidth: 1.5,
+          pointRadius: 2.5,
+          pointHoverRadius: 4,
+          tension: 0.3,
+          fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: reduzir ? false : { duration: 400 },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#6c757d',
+            font: fonteG,
+            boxWidth: 20,
+            boxHeight: 2,
+            padding: 14
+          }
+        },
+        tooltip: {
+          backgroundColor: '#151515',
+          titleFont: { family: 'Inter', size: 12 },
+          bodyFont: { family: 'Inter', size: 12 },
+          padding: 10,
+          cornerRadius: 2,
+          boxPadding: 4
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { color: '#e5e2dc' },
+          ticks: { color: '#6c757d', font: fonteG }
+        },
+        y: {
+          beginAtZero: true,
+          grid: { color: 'rgba(21, 21, 21, 0.06)' },
+          border: { display: false },
+          ticks: { color: '#6c757d', font: fonteG, stepSize: 2, precision: 0 }
+        }
+      }
+    }
+  });
+
+  /* resumo em texto para leitores de tela */
+  const totalR = SEMANA.recebidos.reduce((a, b) => a + b, 0);
+  const totalT = SEMANA.tratados.reduce((a, b) => a + b, 0);
+  ctx.setAttribute('aria-label',
+    'Nos últimos 7 dias entraram ' + totalR + ' e-mails jurídicos e os agentes trataram ' + totalT +
+    '; hoje entraram 8 e 7 já foram tratados.');
+
+  renderPauta();
+  renderEsteira();
+}
+
+function renderPauta() {
+  const box = document.getElementById('pauta-lista');
+  if (!box) return;
+  const maior = Math.max(...PAUTA.map(p => p.n));
+  const total = PAUTA.reduce((a, p) => a + p.n, 0);
+  box.innerHTML =
+    PAUTA.map(p =>
+      '<div class="linha-pauta"><span class="nome-p">' + p.nome + '</span>' +
+      '<span class="barra-p"><i style="width:' + Math.round(p.n / maior * 100) + '%"></i></span>' +
+      '<span class="n-p">' + p.n + '</span></div>'
+    ).join('') +
+    '<div class="pauta-nota">' + total + ' e-mails triados em 30 dias · 86% da pauta é condominial</div>';
+}
+
+function renderEsteira() {
+  const barra = document.getElementById('esteira-barra');
+  const legenda = document.getElementById('esteira-legenda');
+  if (!barra || !legenda) return;
+  const contagem = contagemPorStatus();
+  const total = EMAILS.length;
+  barra.innerHTML = ESTEIRA.map(e =>
+    contagem[e.status] ? '<i style="width:' + (contagem[e.status] / total * 100).toFixed(1) + '%;background:' + e.cor + '"></i>' : ''
+  ).join('');
+  legenda.innerHTML = ESTEIRA.map(e =>
+    contagem[e.status] ? '<span class="chip ' + e.chip + '"><span class="ponto"></span>' + e.rotulo + ' · ' + contagem[e.status] + '</span>' : ''
+  ).join('');
+}
+
 /* ===================== navegação ===================== */
 let telaAtual = 'login';
 let filtroAtual = 'todos';
@@ -364,6 +506,7 @@ function ir(tela, extra) {
   document.getElementById('titulo-tela').textContent = tit[0];
   document.getElementById('sub-tela').textContent = tit[1];
   atualizarNav();
+  if (tela === 'painel') { initGraficosPainel(); if (graficosIniciados) renderEsteira(); }
   if (tela === 'caixa') renderCaixa();
   if (tela === 'agente' && extra) abrirAgente(extra, false);
   if (tela === 'agentes') renderAgentes();
