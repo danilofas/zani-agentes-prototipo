@@ -34,7 +34,7 @@ html, body {
 }
 
 body {
-  font-family: 'Figtree', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   background: var(--papel);
   color: var(--texto);
   font-size: 14px;
