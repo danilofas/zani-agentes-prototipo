@@ -183,7 +183,7 @@ textarea:focus-visible {
 .login-visual .veu {
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, rgba(21,21,21,0.92) 0%, rgba(21,21,21,0.55) 45%, rgba(21,21,21,0.88) 100%);
+  background: linear-gradient(160deg, rgba(21,21,21,0.94) 0%, rgba(21,21,21,0.7) 45%, rgba(21,21,21,0.92) 100%);
 }
 
 .login-visual > * { position: relative; }
@@ -196,30 +196,24 @@ textarea:focus-visible {
   font-size: 34px;
   line-height: 1.2;
   font-weight: 500;
-  margin: 0 0 14px;
+  margin: 0 0 30px;
   max-width: 480px;
-}
-
-.login-visual .frase {
-  color: rgba(255,255,255,0.78);
-  font-size: 15.5px;
-  max-width: 440px;
-  margin: 0;
 }
 
 .login-pontos {
   display: grid;
-  gap: 12px;
-  margin-top: 34px;
+  gap: 14px;
+  margin-top: 0;
   max-width: 460px;
 }
 
 .login-pontos div {
   display: flex;
   gap: 12px;
-  align-items: flex-start;
+  align-items: center;
   color: rgba(255,255,255,0.85);
-  font-size: 13.5px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .login-pontos .ico {
@@ -250,24 +244,10 @@ textarea:focus-visible {
   max-width: 460px;
 }
 
-.login-form .marca-mini {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--suave);
-  margin-bottom: 26px;
-}
-
 .login-form h1 {
   font-size: 26px;
   font-weight: 500;
-  margin: 0 0 6px;
-}
-
-.login-form .lede {
-  color: var(--suave);
-  margin: 0 0 26px;
-  font-size: 13.5px;
+  margin: 0 0 28px;
 }
 
 .campo { margin-bottom: 16px; }
@@ -291,29 +271,17 @@ textarea:focus-visible {
   outline: none;
 }
 
-.login-form .linha-entre {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 4px 0 18px;
+.acesso-perdido {
+  margin: 14px 0 0;
   font-size: 12.5px;
-  color: var(--suave);
 }
-.login-form .linha-entre a { font-weight: 500; text-decoration: none; }
-.login-form .linha-entre a:hover { text-decoration: underline; }
+.acesso-perdido a { color: var(--suave); font-weight: 500; text-decoration: none; }
+.acesso-perdido a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.login-form .dica {
-  margin-top: 22px;
-  padding: 10px 14px;
-  border: 1px dashed var(--borda);
-  border-radius: 2px;
-  background: var(--papel);
-  color: var(--suave);
-  font-size: 12px;
-}
-
+.login-form { position: relative; }
 .login-form .assinatura {
-  margin-top: 30px;
+  position: absolute;
+  bottom: 42px;
   font-size: 11.5px;
   color: var(--suave);
 }
@@ -340,14 +308,8 @@ textarea:focus-visible {
 
 .sidebar .logo {
   width: 158px;
-  margin: 4px 8px 6px;
+  margin: 4px 8px 30px;
   display: block;
-}
-
-.sidebar .lema {
-  font-size: 11px;
-  color: rgba(255,255,255,0.45);
-  margin: 0 8px 26px;
 }
 
 .navegacao { display: grid; gap: 2px; }
@@ -571,14 +533,6 @@ textarea:focus-visible {
   border-radius: 3px;
 }
 .linha-pauta .n-p { font-weight: 500; color: var(--texto); min-width: 34px; text-align: right; }
-.pauta-nota {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--borda);
-  font-size: 12px;
-  color: var(--suave);
-}
-
 .esteira { margin-bottom: 20px; }
 .esteira .cartao-corpo { padding-top: 14px; }
 .esteira-barra {
@@ -589,11 +543,25 @@ textarea:focus-visible {
   overflow: hidden;
 }
 .esteira-barra i { display: block; height: 100%; }
-.esteira-legenda {
+.esteira-contagens {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #565049;
+}
+.esteira-contagens span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+}
+.esteira-contagens .pt {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
 }
 
 .grade-duas {
@@ -690,15 +658,6 @@ textarea:focus-visible {
 .item-email .de { font-weight: 500; font-size: 13.5px; }
 .item-email .hora { font-size: 11.5px; color: var(--suave); flex: none; }
 .item-email .assunto { font-size: 13px; font-weight: 500; margin-top: 2px; }
-.item-email .previa {
-  font-size: 12.5px;
-  color: var(--suave);
-  margin-top: 2px;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
 .item-email .linha3 {
   display: flex;
   justify-content: space-between;
@@ -783,28 +742,6 @@ textarea:focus-visible {
 }
 
 /* ---------- agentes ---------- */
-.intro-agentes {
-  background: var(--branco);
-  border: 1px solid var(--borda);
-  border-radius: 2px;
-  box-shadow: var(--sombra);
-  padding: 16px 20px;
-  margin-bottom: 18px;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-.intro-agentes .ico {
-  width: 34px; height: 34px;
-  flex: none;
-  background: var(--tinta);
-  color: var(--destaque-suave);
-  border-radius: 2px;
-  display: grid; place-items: center;
-}
-.intro-agentes .ico svg { width: 18px; height: 18px; }
-.intro-agentes p { margin: 0; font-size: 13px; color: #444; }
-
 .grade-agentes {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -995,6 +932,13 @@ textarea:focus-visible {
   background: var(--branco);
 }
 
+.lista-nua { border: none; box-shadow: none; }
+.lista-nua .linha-lista { border-top: 1px solid var(--borda); padding: 10px 0; }
+.lista-nua .linha-lista:first-child { border-top: none; }
+.lista-aprendizados { margin: 0; padding-left: 18px; font-size: 13px; color: #444; }
+.lista-aprendizados li { margin-bottom: 9px; }
+.lista-aprendizados .detalhe-l { color: var(--suave); font-size: 12.5px; }
+
 .barras-evolucao { display: grid; gap: 12px; }
 .barra-evo .rotulo-e {
   display: flex;
@@ -1035,18 +979,6 @@ textarea:focus-visible {
 }
 .toast.visivel { opacity: 1; transform: translateY(0); }
 
-/* ---------- rodapé do protótipo ---------- */
-.rodape-proto {
-  margin-top: 40px;
-  padding-top: 14px;
-  border-top: 1px solid var(--borda);
-  color: var(--suave);
-  font-size: 11.5px;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 /* ---------- responsivo ---------- */
 /* telas grandes: o app aproveita a tela toda, com folga proporcional */
 @media (min-width: 1440px) {
@@ -1055,8 +987,7 @@ textarea:focus-visible {
   .conteudo { padding-top: 36px; padding-bottom: 72px; }
   .corpo-grafico { height: 288px; }
   .login-visual h2 { font-size: 40px; max-width: 560px; }
-  .login-visual .frase, .login-pontos { max-width: 560px; }
-  .login-pontos { gap: 10px; margin-top: 26px; }
+  .login-pontos { max-width: 560px; gap: 12px; }
 }
 @media (min-width: 1920px) {
   .kpis, .grade-painel, .grade-duas, .caixa-grade, .grade-metade, .grade-agentes { gap: 24px; }
@@ -1075,7 +1006,7 @@ textarea:focus-visible {
 @media (max-width: 860px) {
   .app { grid-template-columns: 64px 1fr; }
   .sidebar { padding: 18px 8px; }
-  .sidebar .logo, .sidebar .lema, .navegacao .rotulo-nav,
+  .sidebar .logo, .navegacao .rotulo-nav,
   .usuario .texto-u, .sidebar .sair .rotulo-s { display: none; }
   .navegacao button { justify-content: center; }
   .login { grid-template-columns: 1fr; }

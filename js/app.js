@@ -6,11 +6,11 @@ const AGENTES = {
     nome: 'Tati',
     papel: 'Recepção e triagem',
     inicial: 'T',
-    resumo: 'Lê cada e-mail que chega ao escritório, identifica o assunto e a urgência, separa o que é condomínio do que é geral e encaminha ao agente certo.',
+    resumo: 'Tria cada e-mail: assunto, urgência e destino certo.',
     carga: 35,
     estado: 'Ativa agora',
     ultima: 'há 3 min',
-    hoje: '14 e-mails triados hoje',
+    hoje: '14 triados hoje',
     quem: 'Tati é a primeira ponte entre o escritório e a caixa de entrada. Ela lê cada mensagem como um secretário atento: entende de quem veio, sobre o que fala, se corre contra o tempo e qual área do escritório deve cuidar. Tem especialidade na pauta condominial — convenções, regulamentos, assembleias e contas — e não substitui a avaliação jurídica: apenas prepara o terreno para ela.',
     faz: [
       'Ler e resumir cada e-mail recebido na caixa do escritório',
@@ -50,11 +50,11 @@ const AGENTES = {
     nome: 'Vicente',
     papel: 'Análise jurídica · Condominial',
     inicial: 'V',
-    resumo: 'Analisa os casos preparados pela triagem com foco em condomínio: cruza o pedido com a convenção, o regulamento interno e o entendimento consolidado, e aponta o fundamento.',
+    resumo: 'Cruza o pedido com a convenção e o regulamento e aponta o fundamento.',
     carga: 60,
     estado: 'Ativo agora',
     ultima: 'há 6 min',
-    hoje: '6 análises em andamento',
+    hoje: '6 análises hoje',
     quem: 'Vicente é o analista condominial do escritório. Recebe o que a triagem preparou e vai fundo: relê a convenção e o regulamento interno de cada condomínio, olha atas anteriores e confronta o pedido com o Código Civil e com o entendimento consolidado dos tribunais. Sua saída nunca é uma decisão final — é um parecer claro, com fundamentos e riscos, pronto para virar resposta.',
     faz: [
       'Analisar cada caso à luz da convenção e do regulamento interno',
@@ -93,11 +93,11 @@ const AGENTES = {
     nome: 'Marisa',
     papel: 'Redação de respostas',
     inicial: 'M',
-    resumo: 'Escreve as respostas no tom do escritório — claro, próximo e preciso — a partir do parecer do Vicente, e se adapta ao perfil de quem recebe.',
+    resumo: 'Redige as respostas no tom do escritório, a partir do parecer.',
     carga: 45,
     estado: 'Ativa agora',
     ultima: 'há 2 min',
-    hoje: '9 respostas redigidas hoje',
+    hoje: '9 respostas hoje',
     quem: 'Marisa transforma parecer técnico em conversa. Escreve como o escritório fala: acolhedor, objetivo e sem jargão desnecessário. Cada resposta sai do parecer do Vicente, ganha estrutura e encaminhamentos práticos e vai para revisão antes de qualquer envio.',
     faz: [
       'Redigir a resposta a partir do parecer do analista',
@@ -136,11 +136,11 @@ const AGENTES = {
     nome: 'Otto',
     papel: 'Supervisão e rituais',
     inicial: 'O',
-    resumo: 'Revisa cada resposta antes de sair, controla prazos e rituais do escritório e decide quando um caso sai da esteira e vira tarefa humana.',
+    resumo: 'Revisa antes de sair e decide o que precisa do advogado.',
     carga: 25,
     estado: 'Ativo agora',
     ultima: 'há 8 min',
-    hoje: '12 revisões feitas hoje',
+    hoje: '12 revisões hoje',
     quem: 'Otto é o controle de qualidade da esteira. Nada sai do escritório sem passar por ele. Revisa tom, fundamento e encaminhamentos, confere prazos e decide as duas coisas mais importantes: aprovar o envio ou marcar "Precisa de você" para um advogado entrar de fato.',
     faz: [
       'Revisar toda resposta pronta antes do envio',
@@ -333,10 +333,10 @@ const FILTROS = [
 ];
 
 const TITULOS = {
-  painel: ['Visão geral', 'O que os agentes fizeram pelo escritório hoje.'],
-  caixa: ['Caixa de entrada', 'E-mails jurídicos recebidos e tratados pelos agentes.'],
-  agentes: ['Agentes', 'Os secretários digitais do escritório — cada um com um ofício.'],
-  agente: ['Agente', 'Perfil, rotina e aprendizados deste agente.']
+  painel: ['Visão geral', 'O que os agentes fizeram hoje.'],
+  caixa: ['Caixa de entrada', ''],
+  agentes: ['Agentes', 'Os secretários digitais do escritório.'],
+  agente: ['Agente', '']
 };
 
 /* ===================== gráficos da visão geral ===================== */
@@ -457,27 +457,25 @@ function renderPauta() {
   const box = document.getElementById('pauta-lista');
   if (!box) return;
   const maior = Math.max(...PAUTA.map(p => p.n));
-  const total = PAUTA.reduce((a, p) => a + p.n, 0);
   box.innerHTML =
     PAUTA.map(p =>
       '<div class="linha-pauta"><span class="nome-p">' + p.nome + '</span>' +
       '<span class="barra-p"><i style="width:' + Math.round(p.n / maior * 100) + '%"></i></span>' +
       '<span class="n-p">' + p.n + '</span></div>'
-    ).join('') +
-    '<div class="pauta-nota">' + total + ' e-mails triados em 30 dias · 86% da pauta é condominial</div>';
+    ).join('');
 }
 
 function renderEsteira() {
   const barra = document.getElementById('esteira-barra');
-  const legenda = document.getElementById('esteira-legenda');
-  if (!barra || !legenda) return;
+  const contagens = document.getElementById('esteira-contagens');
+  if (!barra || !contagens) return;
   const contagem = contagemPorStatus();
   const total = EMAILS.length;
   barra.innerHTML = ESTEIRA.map(e =>
-    contagem[e.status] ? '<i style="width:' + (contagem[e.status] / total * 100).toFixed(1) + '%;background:' + e.cor + '"></i>' : ''
+    contagem[e.status] ? '<i style="width:' + (contagem[e.status] / total * 100).toFixed(1) + '%;background:' + e.cor + '" title="' + e.rotulo + ': ' + contagem[e.status] + '"></i>' : ''
   ).join('');
-  legenda.innerHTML = ESTEIRA.map(e =>
-    contagem[e.status] ? '<span class="chip ' + e.chip + '"><span class="ponto"></span>' + e.rotulo + ' · ' + contagem[e.status] + '</span>' : ''
+  contagens.innerHTML = ESTEIRA.map(e =>
+    contagem[e.status] ? '<span style="width:' + (contagem[e.status] / total * 100).toFixed(1) + '%"><i class="pt" style="background:' + e.cor + '"></i>' + contagem[e.status] + '</span>' : ''
   ).join('');
 }
 
@@ -551,7 +549,8 @@ function renderFiltros() {
     const n = c[f.id] || 0;
     const b = document.createElement('button');
     b.className = 'filtro' + (filtroAtual === f.id ? ' ativo' : '');
-    b.innerHTML = f.rotulo + ' <span class="n">' + n + '</span>';
+    b.textContent = f.rotulo;
+    b.title = n + (n === 1 ? ' e-mail' : ' e-mails');
     b.addEventListener('click', () => { filtroAtual = f.id; renderCaixa(); });
     box.appendChild(b);
   }
@@ -573,9 +572,8 @@ function renderListaEmails() {
     item.innerHTML =
       '<span class="linha1"><span class="de">' + e.de + '</span><span class="hora">' + e.hora + '</span></span>' +
       '<span class="assunto">' + e.assunto + '</span>' +
-      '<span class="previa">' + e.corpo.replace(/\n+/g, ' ') + '</span>' +
       '<span class="linha3"><span class="chip ' + r.chip + '"><span class="ponto"></span>' + r.rotulo + '</span>' +
-      '<span class="tag-agente"><span class="avatar">' + ag.inicial + '</span>' + ag.nome + '</span></span>';
+      '<span class="tag-agente"><span class="avatar" title="' + ag.nome + ' (' + ag.papel + ')">' + ag.inicial + '</span></span></span>';
     item.addEventListener('click', () => selecionarEmail(e.id));
     lista.appendChild(item);
   }
@@ -657,7 +655,7 @@ function renderCaixa() {
   renderListaEmails();
   if (emailSelecionado) selecionarEmail(emailSelecionado);
   else document.getElementById('detalhe-email').innerHTML =
-  '<div class="detalhe-vazio"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>Selecione um e-mail para ver a leitura do agente e a resposta sugerida.</div>';
+  '<div class="detalhe-vazio"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>Selecione um e-mail para ver os detalhes.</div>';
 }
 
 document.getElementById('busca-emails').addEventListener('input', renderListaEmails);
@@ -675,8 +673,8 @@ function renderAgentes() {
         '<div><div class="nome-ag">' + a.nome + '</div><div class="papel-ag">' + a.papel + '</div></div>' +
       '</div>' +
       '<p class="resumo-ag">' + a.resumo + '</p>' +
-      '<div class="linha-ag"><span>' + a.hoje + '</span><span class="carga"><i style="width:' + a.carga + '%"></i></span></div>' +
-      '<div class="rod-ag"><span>' + a.estado + ' · última atividade ' + a.ultima + '</span>' +
+      '<div class="linha-ag"><span>' + a.hoje + '</span><span class="carga" title="Carga de trabalho: ' + a.carga + '%"><i style="width:' + a.carga + '%"></i></span></div>' +
+      '<div class="rod-ag"><span>' + a.estado.replace(' agora', '') + ' · ' + a.ultima + '</span>' +
         '<button class="btn btn-escuro btn-mini" data-abrir="' + k + '">Abrir</button></div>';
     grade.appendChild(card);
     card.querySelector('[data-abrir]').addEventListener('click', () => abrirAgente(k, true));
@@ -698,9 +696,9 @@ function abrirAgente(k, mudaTela) {
   document.getElementById('cab-agente').innerHTML =
     '<span class="avatar">' + a.inicial + '</span>' +
     '<div><h2>' + a.nome + '</h2><div class="cargo-a">' + a.papel + '</div></div>' +
-    '<div class="estado-ag"><b>' + a.estado + '</b>última atividade ' + a.ultima + '<br>' + a.hoje + '</div>';
-  const abas = ['tarefas', 'conversa', 'quem', 'faz', 'limites', 'acessos', 'evolucao', 'aprendizados'];
-  const rotulos = { tarefas: 'Tarefas', conversa: 'Conversa', quem: 'Quem é', faz: 'O que faz', limites: 'Limites', acessos: 'Acessos', evolucao: 'Evolução', aprendizados: 'Aprendizados' };
+    '<div class="estado-ag"><b>' + a.estado.replace(' agora', '') + '</b> · ' + a.ultima + '<br>' + a.hoje + '</div>';
+  const abas = ['tarefas', 'conversa', 'perfil', 'operacao', 'evolucao'];
+  const rotulos = { tarefas: 'Tarefas', conversa: 'Conversa', perfil: 'Perfil', operacao: 'Operação', evolucao: 'Evolução' };
   const nav = document.getElementById('abas-agente');
   nav.innerHTML = '';
   const panes = document.getElementById('panes-agente');
@@ -744,29 +742,26 @@ function conteudoAba(aba, a) {
           '<input id="entrada-conversa" type="text" placeholder="Mensagem para o ' + a.nome + '">' +
           '<button class="btn btn-escuro" id="btn-conversa">Enviar</button>' +
         '</div></div>';
-    case 'quem':
+    case 'perfil':
       return '<div class="grade-metade">' +
         '<div class="bloco-texto"><h4>Quem é</h4><p>' + esc(a.quem) + '</p></div>' +
-        '<div class="bloco-texto"><h4>Resumo do ofício</h4><p>' + esc(a.resumo) + '</p>' +
-        '<ul><li>Carga de trabalho hoje: ' + a.carga + '%</li><li>Estado: ' + a.estado.toLowerCase() + '</li><li>Última atividade: ' + a.ultima + '</li></ul></div></div>';
-    case 'faz':
-      return '<div class="bloco-texto"><h4>O que faz</h4><ul>' + a.faz.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul></div>';
-    case 'limites':
-      return '<div class="bloco-texto"><h4>Limites</h4><ul>' + a.limites.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul></div>';
-    case 'acessos':
-      return '<div class="listagem">' + a.acessos.map(x =>
-        '<div class="linha-lista"><span class="titulo-l">' + x.nome + '</span><span class="dir chip chip-info"><span class="ponto"></span>' + x.nivel + '</span></div>'
-      ).join('') + '</div>';
+        '<div class="bloco-texto"><h4>O que faz</h4><ul>' + a.faz.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul></div></div>';
+    case 'operacao':
+      return '<div class="grade-metade">' +
+        '<div class="bloco-texto"><h4>Limites</h4><ul>' + a.limites.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul></div>' +
+        '<div class="bloco-texto"><h4>Acessos</h4><div class="listagem lista-nua">' + a.acessos.map(x =>
+          '<div class="linha-lista"><span class="titulo-l">' + x.nome + '</span><span class="dir chip chip-info"><span class="ponto"></span>' + x.nivel + '</span></div>'
+        ).join('') + '</div></div></div>';
     case 'evolucao':
-      return '<div class="bloco-texto"><h4>Evolução (últimos 30 dias)</h4><div class="barras-evolucao">' +
-        a.evolucao.map(ev =>
-          '<div class="barra-evo"><div class="rotulo-e"><span>' + ev.rotulo + '</span><span>' + ev.valor + '</span></div>' +
-          '<div class="pista"><i style="width:' + Math.round(ev.valor / ev.max * 100) + '%;background:' + ev.cor + '"></i></div></div>'
-        ).join('') + '</div></div>';
-    case 'aprendizados':
-      return '<div class="listagem">' + a.aprendizados.map(ap =>
-        '<div class="linha-lista"><span><span class="titulo-l">' + ap.titulo + '</span><br><span class="detalhe-l">' + esc(ap.detalhe) + '</span></span></div>'
-      ).join('') + '</div>';
+      return '<div class="grade-metade">' +
+        '<div class="bloco-texto"><h4>Evolução (últimos 30 dias)</h4><div class="barras-evolucao">' +
+          a.evolucao.map(ev =>
+            '<div class="barra-evo"><div class="rotulo-e"><span>' + ev.rotulo + '</span><span>' + ev.valor + '</span></div>' +
+            '<div class="pista"><i style="width:' + Math.round(ev.valor / ev.max * 100) + '%;background:' + ev.cor + '"></i></div></div>'
+          ).join('') + '</div></div>' +
+        '<div class="bloco-texto"><h4>Aprendizados</h4><ul class="lista-aprendizados">' + a.aprendizados.map(ap =>
+          '<li><b>' + esc(ap.titulo) + '</b><br><span class="detalhe-l">' + esc(ap.detalhe) + '</span></li>'
+        ).join('') + '</ul></div></div>';
   }
   return '';
 }

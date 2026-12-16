@@ -21,21 +21,17 @@
       <img class="login-logo" src="https://www.zaniadvogados.com/img/logo-branco.png" alt="Zani Advogados">
       <div>
         <h2>Os e-mails do escritório, tratados enquanto você advoga.</h2>
-        <p class="frase">Agentes-secretários recebem, filtram, analisam e preparam as respostas de conteúdo jurídico — com especialidade condominial — e deixam cada decisão final com você.</p>
         <div class="login-pontos">
-          <div><span class="ico">1</span><span><b>Recebe e filtra.</b> Cada e-mail entra, é lido, classificado por urgência e área — destaque para a pauta condominial.</span></div>
-          <div><span class="ico">2</span><span><b>Analisa com fundamento.</b> O caso é confrontado com a convenção, o regulamento interno e o entendimento consolidado.</span></div>
-          <div><span class="ico">3</span><span><b>Redige com revisão.</b> A resposta sai no tom do escritório, passa por supervisão e só vai quando aprovada.</span></div>
-          <div><span class="ico">4</span><span><b>Precisa de você?</b> O que exige julgamento humano não sai da esteira: volta direto para o advogado.</span></div>
+          <div><span class="ico">1</span><span>Recebe e filtra</span></div>
+          <div><span class="ico">2</span><span>Analisa com fundamento</span></div>
+          <div><span class="ico">3</span><span>Redige com revisão</span></div>
+          <div><span class="ico">4</span><span>Precisa de você?</span></div>
         </div>
       </div>
-      <p class="lema" style="font-size:11.5px;color:rgba(255,255,255,.45);margin:0">Grandes decisões pedem presença e proximidade — inclusive na rotina.</p>
     </div>
 
     <div class="login-form">
-      <div class="marca-mini">Zani Advogados</div>
       <h1>Acesse o escritório</h1>
-      <p class="lede">Sua esteira de agentes está ativa e trabalhando desde 7h55.</p>
       <form id="form-login">
         <div class="campo">
           <label for="login-email">E-mail</label>
@@ -45,13 +41,10 @@
           <label for="login-senha">Senha</label>
           <input id="login-senha" type="password" placeholder="••••••••" required>
         </div>
-        <div class="linha-entre">
-          <span>Em caso de perda de acesso, fale com o administrador do escritório.</span>
-        </div>
         <button type="submit" class="btn btn-primario" style="width:100%;justify-content:center;padding:12px">Entrar</button>
+        <p class="acesso-perdido"><a href="#" onclick="return false">Perdeu o acesso?</a></p>
       </form>
-      <div class="dica">Protótipo para apresentação: qualquer e-mail e senha entram. Nenhum dado aqui é real.</div>
-      <div class="assinatura">Zani Advogados © 2026 · Prova de conceito do serviço de agentes</div>
+      <div class="assinatura">Zani Advogados © 2026 · protótipo</div>
     </div>
   </section>
 
@@ -59,7 +52,6 @@
   <div id="app" class="app" hidden>
     <aside class="sidebar">
       <img class="logo" src="https://www.zaniadvogados.com/img/logo-branco.png" alt="Zani Advogados">
-      <p class="lema">Agentes-secretários do escritório</p>
       <nav class="navegacao" aria-label="Navegação principal">
         <button data-go="painel" title="Visão geral">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
@@ -107,22 +99,22 @@
           <div class="kpi">
             <div class="rotulo">E-mails jurídicos hoje</div>
             <div class="valor">8</div>
-            <div class="nota">+2 vs ontem · 6 de condomínios</div>
+            <div class="nota">+2 vs ontem</div>
           </div>
           <div class="kpi">
             <div class="rotulo">Tratados pelos agentes</div>
             <div class="valor">7</div>
-            <div class="nota">+3 vs ontem · 1 aguardando triagem</div>
+            <div class="nota">+3 vs ontem</div>
           </div>
           <div class="kpi">
             <div class="rotulo">Respostas enviadas</div>
             <div class="valor">2</div>
-            <div class="nota">+1 vs ontem · aprovadas pelo Otto</div>
+            <div class="nota">+1 vs ontem</div>
           </div>
           <div class="kpi atencao">
             <div class="rotulo">Precisa de você</div>
             <div class="valor">1</div>
-            <div class="nota">sem mudança · infiltração no Ed. Andes</div>
+            <div class="nota">infiltração no Ed. Andes</div>
           </div>
         </div>
 
@@ -133,7 +125,6 @@
                 <h3>E-mails na esteira</h3>
                 <span class="sub-grafico">recebidos e tratados nos últimos 7 dias</span>
               </div>
-              <button class="acao" data-go="caixa">Abrir caixa de entrada</button>
             </div>
             <div class="corpo-grafico">
               <canvas id="grafico-semana" role="img" aria-label="Gráfico de linha: e-mails recebidos e tratados pelos agentes nos últimos 7 dias"></canvas>
@@ -160,7 +151,7 @@
           </div>
           <div class="cartao-corpo">
             <div class="esteira-barra" id="esteira-barra" role="img" aria-label="Barra da esteira: 1 e-mail novo, 1 triado, 1 em análise, 2 com resposta pronta, 2 enviados e 1 marcado como precisa de você"></div>
-            <div class="esteira-legenda" id="esteira-legenda"></div>
+            <div class="esteira-contagens" id="esteira-contagens" aria-hidden="true"></div>
           </div>
         </div>
 
@@ -171,22 +162,22 @@
               <div class="mini-agente">
                 <span class="avatar">T</span>
                 <div><div class="nome-m">Tati</div><div class="papel-m">Recepção e triagem</div></div>
-                <div class="estado-m">14 e-mails triados hoje<div class="carga"><i style="width:35%"></i></div></div>
+                <div class="estado-m">14 triados hoje</div>
               </div>
               <div class="mini-agente">
                 <span class="avatar">V</span>
                 <div><div class="nome-m">Vicente</div><div class="papel-m">Análise jurídica · Condominial</div></div>
-                <div class="estado-m">6 análises em andamento<div class="carga"><i style="width:60%"></i></div></div>
+                <div class="estado-m">6 análises hoje</div>
               </div>
               <div class="mini-agente">
                 <span class="avatar">M</span>
                 <div><div class="nome-m">Marisa</div><div class="papel-m">Redação de respostas</div></div>
-                <div class="estado-m">9 respostas redigidas hoje<div class="carga"><i style="width:45%"></i></div></div>
+                <div class="estado-m">9 respostas hoje</div>
               </div>
               <div class="mini-agente">
                 <span class="avatar">O</span>
                 <div><div class="nome-m">Otto</div><div class="papel-m">Supervisão e rituais</div></div>
-                <div class="estado-m">12 revisões feitas hoje<div class="carga"><i style="width:25%"></i></div></div>
+                <div class="estado-m">12 revisões hoje</div>
               </div>
             </div>
           </div>
@@ -194,19 +185,13 @@
           <div class="cartao">
             <div class="cartao-cabecalho"><h3>Últimos movimentos</h3><span class="acao" style="cursor:default;text-decoration:none;color:var(--suave)">hoje</span></div>
             <div class="cartao-corpo" style="padding-top:6px;padding-bottom:10px">
-              <div class="movimento"><span class="hora">14:02</span><span><b>Resposta pronta</b> para a taxa extraordinária da Aurora — aguardando revisão do Otto.</span></div>
-              <div class="movimento"><span class="hora">11:37</span><span><b>Tati</b> guardou a ata da assembleia anual da Vila Nova na pasta do condomínio.</span></div>
-              <div class="movimento"><span class="hora">09:58</span><span><b>Otto</b> marcou a infiltração do Andes como <b>Precisa de você</b> — risco judicial.</span></div>
-              <div class="movimento"><span class="hora">08:45</span><span><b>Resposta enviada</b> sobre a reserva do salão de festas da Torre B.</span></div>
-              <div class="movimento"><span class="hora">07:55</span><span><b>E-mail novo</b> da Impermeabilização Andrade aguardando triagem.</span></div>
+              <div class="movimento"><span class="hora">14:02</span><span>Resposta pronta — taxa extraordinária da Aurora.</span></div>
+              <div class="movimento"><span class="hora">11:37</span><span>Ata da assembleia anual da Vila Nova arquivada.</span></div>
+              <div class="movimento"><span class="hora">09:58</span><span>Infiltração do Ed. Andes marcada como <b>Precisa de você</b>.</span></div>
             </div>
           </div>
         </div>
 
-        <div class="rodape-proto">
-          <span>Protótipo navegável (prova de conceito) · dados fictícios para apresentação</span>
-          <span>Visual derivado do site institucional da Zani Advogados</span>
-        </div>
       </section>
 
       <!-- ---------- CAIXA DE ENTRADA ---------- -->
@@ -222,23 +207,11 @@
           </div>
           <div class="cartao detalhe-email" id="detalhe-email"></div>
         </div>
-        <div class="rodape-proto">
-          <span>Protótipo navegável (prova de conceito) · dados fictícios para apresentação</span>
-          <span>Ações de envio e escala são simuladas</span>
-        </div>
       </section>
 
       <!-- ---------- AGENTES ---------- -->
       <section id="tela-agentes" class="tela" aria-label="Agentes">
-        <div class="intro-agentes">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-3 7-3 2 0 5 3 7 3h2"/></svg></span>
-          <p>Cada agente é um <b>secretário digital</b> do escritório, com um ofício próprio: receber e filtrar, analisar com fundamento, redigir no tom da casa e supervisionar o que sai. O que exige julgamento jurídico humano volta sempre para o advogado — marcado como <b>“Precisa de você”</b>.</p>
-        </div>
         <div class="grade-agentes" id="grade-agentes"></div>
-        <div class="rodape-proto">
-          <span>Protótipo navegável (prova de conceito) · dados fictícios para apresentação</span>
-          <span>Abas do agente inspiradas na esteira de agentes do escritório</span>
-        </div>
       </section>
 
       <!-- ---------- DETALHE DO AGENTE ---------- -->
@@ -247,10 +220,6 @@
         <div class="cab-agente" id="cab-agente"></div>
         <div class="abas" id="abas-agente" role="tablist"></div>
         <div id="panes-agente"></div>
-        <div class="rodape-proto">
-          <span>Protótipo navegável (prova de conceito) · dados fictícios para apresentação</span>
-          <span>Perfil do agente — rotina, limites e aprendizados</span>
-        </div>
       </section>
     </main>
   </div>
