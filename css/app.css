@@ -494,6 +494,12 @@ textarea:focus-visible {
   margin-bottom: 20px;
   align-items: stretch;
 }
+/* o canvas do gráfico não pode fixar o mínimo da coluna (senão o painel estoura
+   o viewport no celular); com min-width 0 a grade encolhe e o Chart.js acompanha */
+.grade-painel > .cartao,
+.grade-duas > .cartao,
+.caixa-grade > .cartao,
+.corpo-grafico { min-width: 0; }
 
 .sub-grafico {
   display: block;
